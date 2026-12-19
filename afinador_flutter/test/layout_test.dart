@@ -29,7 +29,7 @@ void main() {
   });
 
   for (final entry in sizes.entries) {
-    for (final tab in ['Afinador', 'Metrônomo']) {
+    for (final tab in ['Afinador', 'Metrônomo', 'Tom']) {
       testWidgets('${entry.key}, $tab: sem estouro', (tester) async {
         SharedPreferences.setMockInitialValues({});
         tester.view.physicalSize = entry.value;
@@ -38,8 +38,8 @@ void main() {
 
         await tester.pumpWidget(const AfinadorApp());
         await tester.pump();
-        if (tab == 'Metrônomo') {
-          await tester.tap(find.text('Metrônomo'));
+        if (tab != 'Afinador') {
+          await tester.tap(find.text(tab));
           await tester.pump(const Duration(milliseconds: 300));
         }
         expect(tester.takeException(), isNull);

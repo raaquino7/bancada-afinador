@@ -8,7 +8,8 @@ const List<(String, String)> privacySections = [
   ('', 'O app não coleta, não grava e não envia nenhum dado seu.'),
   (
     'Microfone',
-    'O microfone é usado só para ouvir a corda e mostrar a nota. O som é '
+    'O microfone é usado só para ouvir a corda e mostrar a nota, e na aba '
+        'Tom para descobrir o tom da música que você toca. O som é '
         'analisado dentro do aparelho, em tempo real, e descartado em seguida. '
         'Nada é gravado e nada é enviado para a internet. O microfone desliga '
         'quando você toca em “Desligar microfone” ou sai do app.',

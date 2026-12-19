@@ -29,7 +29,7 @@
 		<key>ITSAppUsesNonExemptEncryption</key>
 		<false/>
 		<key>NSMicrophoneUsageDescription</key>
-		<string>O microfone é usado para ouvir a corda e mostrar se ela está afinada. O som não é gravado nem enviado.</string>
+		<string>O microfone é usado para ouvir a corda e mostrar se ela está afinada, e para descobrir o tom da música que você toca. O som não é gravado nem enviado.</string>
 		<key>UIApplicationSceneManifest</key>
 		<dict>
 			<key>UIApplicationSupportsMultipleScenes</key>

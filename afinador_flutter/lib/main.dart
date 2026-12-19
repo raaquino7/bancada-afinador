@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'audio/audio_out.dart';
+import 'ui/key_page.dart';
 import 'ui/metronome_page.dart';
 import 'ui/privacy.dart';
 import 'ui/theme.dart';
@@ -109,7 +110,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         builder: (context, constraints) => Row(
                           children: [
                             ForkIcon(color: p.brand),
-                            if (constraints.maxWidth >= 300) ...[
+                            if (constraints.maxWidth >= 350) ...[
                               const SizedBox(width: 8),
                               Text(
                                 'afinador',
@@ -119,8 +120,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                 ).copyWith(height: 1.2),
                               ),
                             ],
-                            const Spacer(),
-                            _tabs(p),
+                            const SizedBox(width: 10),
+                            // Três abas: numa janela estreita, encolhem para caber.
+                            Expanded(
+                              child: Align(
+                                alignment: Alignment.centerRight,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: _tabs(p),
+                                ),
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -140,6 +150,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                               palette: p,
                               active: _foreground && _tab == 1,
                               audio: _audio,
+                            ),
+                            KeyPage(
+                              palette: p,
+                              active: _foreground && _tab == 2,
                             ),
                           ],
                         ),
@@ -225,7 +239,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        children: [tab('Afinador', 0), tab('Metrônomo', 1)],
+        children: [tab('Afinador', 0), tab('Metrônomo', 1), tab('Tom', 2)],
       ),
     );
   }
